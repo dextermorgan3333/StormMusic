@@ -2784,20 +2784,19 @@ private fun StormApp(
         val posterBackground by AppSettings.posterBackground.collectAsStateWithLifecycle()
         val posterSeekArc by AppSettings.posterSeekArc.collectAsStateWithLifecycle()
         var posterSubScreen by remember(activePlayerTheme) { mutableStateOf<com.music.storm.data.settings.LastPlayerScreen?>(null) }
-        if (activePlayerTheme == PlayerTheme.POSTER && posterSubScreen == null) {
-            PosterPlayerScreen(
+        if (activePlayerTheme == PlayerTheme.OCTAVE && posterSubScreen == null) {
+            OctavePlayerScreen(
                 song = displayedSong,
+                accountName = account?.name,
+                playedBy = playedBy,
                 isPlaying = player.isPlaying,
+                isLoading = playPauseBusy,
                 position = player.position,
                 durationMs = player.durationMs,
                 repeatMode = player.repeatMode,
                 shuffleEnabled = shuffleEnabled,
                 isLiked = likeStatusOf(displayedSong) == LikeStatus.LIKE,
                 lyrics = lyrics.orEmpty(),
-                visualizerEnabled = posterVisualizer,
-                visualizerScale = posterVisualizerScale,
-                backgroundStyle = posterBackground,
-                seekArcEnabled = posterSeekArc,
                 onPlayPause = { togglePlayPause() },
                 onNext = { controller?.seekToNextMediaItem() },
                 onPrevious = { controller?.seekToPrevious() },
@@ -2830,21 +2829,12 @@ private fun StormApp(
                     songActions = song
                     if (!AppSettings.reduceDynamicBlur.value && !playerLiveCanvas) playerBackdrop.capture()
                 },
-                onOpenFullLyrics = {
-                    AppSettings.setLastPlayerScreen(com.music.storm.data.settings.LastPlayerScreen.LYRICS)
-                    posterSubScreen = com.music.storm.data.settings.LastPlayerScreen.LYRICS
-                },
                 onOpenQueue = {
                     AppSettings.setLastPlayerScreen(com.music.storm.data.settings.LastPlayerScreen.QUEUE)
                     posterSubScreen = com.music.storm.data.settings.LastPlayerScreen.QUEUE
                 },
                 onDismiss = { dismissPlayer() },
-                castOpen = showPosterCast,
-                onOpenCast = { showPosterCast = true },
-                onDismissCast = { showPosterCast = false },
-                audioPipelineOpen = showPosterAudioPipeline,
-                onOpenAudioPipeline = { showPosterAudioPipeline = true },
-                onDismissAudioPipeline = { showPosterAudioPipeline = false },
+            )
             )
         } else {
         LaunchedEffect(showNowPlaying) {

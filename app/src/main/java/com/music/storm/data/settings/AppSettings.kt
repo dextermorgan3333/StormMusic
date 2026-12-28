@@ -1533,6 +1533,7 @@ object AppSettings {
             PosterBackgroundStyle.valueOf(prefs.getString(KEY_POSTER_BACKGROUND, null).orEmpty())
         }.getOrDefault(PosterBackgroundStyle.COVER_GRADIENT)
         posterSeekArc.value = prefs.getBoolean(KEY_POSTER_SEEK_ARC, true)
+        octaveLook.value = OctaveLook.decode(prefs.getString(KEY_OCTAVE_LOOK, null))
         hapticFeedbackEnabled.value = prefs.getBoolean(KEY_HAPTIC_FEEDBACK, true)
         HapticsSettings.enabled = hapticFeedbackEnabled.value
         karaokeFeature.value = prefs.getBoolean(KEY_KARAOKE_FEATURE, false)
@@ -2628,6 +2629,10 @@ object AppSettings {
         posterSeekArc.value = value
         prefs.edit().putBoolean(KEY_POSTER_SEEK_ARC, value).apply()
     }
+    fun setOctaveLook(value: OctaveLook) {
+        octaveLook.value = value
+        prefs.edit().putString(KEY_OCTAVE_LOOK, value.encode()).apply()
+    }
 
     fun setHapticFeedbackEnabled(value: Boolean) {
         hapticFeedbackEnabled.value = value
@@ -3696,6 +3701,7 @@ object AppSettings {
     private const val KEY_POSTER_VISUALIZER_SCALE = "poster_visualizer_scale"
     private const val KEY_POSTER_BACKGROUND = "poster_background"
     private const val KEY_POSTER_SEEK_ARC = "poster_seek_arc"
+    private const val KEY_OCTAVE_LOOK = "octave_look"
     private const val KEY_LEGACY_MESH_GRADIENT = "legacy_mesh_gradient"
     private const val KEY_LAST_PLAYER_SCREEN = "last_player_screen"
     private const val KEY_SYNCED_LYRICS = "synced_lyrics"
