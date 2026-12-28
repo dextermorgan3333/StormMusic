@@ -1,0 +1,54 @@
+                val octaveTitle = stringResource(R.string.octave_player)
+                row(octaveTitle, "octave", "cover size", "button size", "modes", "badge", "volume", "device name", "bottom position", divided = false) {
+                    Column(verticalArrangement = Arrangement.SpaceBetween) {
+                        SettingsSubRow(
+                            title = "Cover size",
+                            checked = octaveLook.coverSize == OctaveCoverSize.FULL,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(coverSize = OctaveCoverSize.FULL)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Button size",
+                            checked = octaveLook.buttonSize == OctaveButtonSize.MEDIUM,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(buttonSize = OctaveButtonSize.MEDIUM)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Modes",
+                            checked = octaveLook.modes == OctaveModes.SIDES,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(modes = OctaveModes.SIDES)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Badge",
+                            checked = octaveLook.badge == OctaveSwitch.ON,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(badge = OctaveSwitch.ON)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Volume",
+                            checked = octaveLook.volume == OctaveSwitch.ON,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(volume = OctaveSwitch.ON)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Device name",
+                            checked = octaveLook.deviceName == OctaveSwitch.ON,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(deviceName = OctaveSwitch.ON)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Bottom position",
+                            checked = octaveLook.bottomPos == OctaveBottomPos.NORMAL,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(bottomPos = OctaveBottomPos.NORMAL)
+                            )},
+                        )
+                    }
+                }

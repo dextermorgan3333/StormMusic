@@ -40,6 +40,13 @@ enum class PlayerTheme {
 
     /** Mochy-Music 1:1 Poster style: giant circular cover, curved rim visualizer & seek arc, expressive lyrics, vertical pills. */
     POSTER,
+
+    /**
+     * Octave Player look, ported from the "octave-player" look pack: the cover
+     * on an ambient blur of itself that shrinks when playback pauses, the
+     * quality tag between the timestamps, and a credits sheet.
+     */
+    OCTAVE,
 }
 
 /** Background treatment behind the Poster Style player. */

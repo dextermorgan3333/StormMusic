@@ -1788,6 +1788,10 @@ fun SettingsScreen(
                                 visualizerEnabled = posterVisualizer,
                                 backgroundStyle = posterBackground,
                             )
+                            PlayerTheme.OCTAVE -> com.music.storm.ui.player.octave.OctaveMiniPreview(
+                                currentSong = currentSong,
+                                look = octaveLook,
+                            )
                             PlayerTheme.DEFAULT, PlayerTheme.SIMPLE, PlayerTheme.LEGACY -> {
                                 // 1:1 miniature mirror of Storm's Default NowPlayingScreen
                                 val artPalette = com.music.storm.ui.theme.rememberArtworkPalette(
@@ -2083,7 +2087,60 @@ fun SettingsScreen(
                             onCheckedChange = AppSettings::setPosterSeekArc,
                         )
                     }
-                    val bgTitle = stringResource(R.string.poster_background)
+                val octaveTitle = stringResource(R.string.octave_player)
+                row(octaveTitle, "octave", "cover size", "button size", "modes", "badge", "volume", "device name", "bottom position", divided = false) {
+                    Column(verticalArrangement = Arrangement.SpaceBetween) {
+                        SettingsSubRow(
+                            title = "Cover size",
+                            checked = octaveLook.coverSize == OctaveCoverSize.FULL,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(coverSize = OctaveCoverSize.FULL)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Button size",
+                            checked = octaveLook.buttonSize == OctaveButtonSize.MEDIUM,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(buttonSize = OctaveButtonSize.MEDIUM)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Modes",
+                            checked = octaveLook.modes == OctaveModes.SIDES,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(modes = OctaveModes.SIDES)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Badge",
+                            checked = octaveLook.badge == OctaveSwitch.ON,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(badge = OctaveSwitch.ON)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Volume",
+                            checked = octaveLook.volume == OctaveSwitch.ON,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(volume = OctaveSwitch.ON)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Device name",
+                            checked = octaveLook.deviceName == OctaveSwitch.ON,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(deviceName = OctaveSwitch.ON)
+                            )},
+                        )
+                        SettingsSubRow(
+                            title = "Bottom position",
+                            checked = octaveLook.bottomPos == OctaveBottomPos.NORMAL,
+                            onCheckedChange = { AppSettings.setOctaveLook(
+                                octaveLook.copy(bottomPos = OctaveBottomPos.NORMAL)
+                            )},
+                        )
+                    }
+                }                    val bgTitle = stringResource(R.string.poster_background)
                     row(bgTitle, "poster", "background", "gradient", "black", divided = false) {
                         SettingsRow(
                             icon = SfIcons.Gradient,
@@ -3798,6 +3855,7 @@ private fun PlayerTheme.localizedLabel(): String = when (this) {
     PlayerTheme.DEFAULT -> stringResource(R.string.player_theme_default)
     PlayerTheme.SIMPLE -> stringResource(R.string.player_theme_simple)
     PlayerTheme.LEGACY -> stringResource(R.string.player_theme_legacy)
+    PlayerTheme.OCTAVE -> stringResource(R.string.player_theme_octave)
     PlayerTheme.POSTER -> stringResource(R.string.player_theme_poster)
 }
 
@@ -3806,6 +3864,7 @@ private fun PlayerTheme.description(): String = when (this) {
     PlayerTheme.DEFAULT -> stringResource(R.string.player_theme_default_subtitle)
     PlayerTheme.SIMPLE -> stringResource(R.string.player_theme_simple_subtitle)
     PlayerTheme.LEGACY -> stringResource(R.string.player_theme_legacy_subtitle)
+    PlayerTheme.OCTAVE -> stringResource(R.string.player_theme_octave_subtitle)
     PlayerTheme.POSTER -> stringResource(R.string.player_theme_poster_subtitle)
 }
 

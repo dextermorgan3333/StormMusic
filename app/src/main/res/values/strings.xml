@@ -1512,6 +1512,8 @@
     <!-- Poster Style Player -->
     <string name="player_theme_poster">Poster</string>
     <string name="player_theme_poster_subtitle">Circular cover, curved visualizer, expressive synced lyrics</string>
+    <string name="player_theme_octave">Octave</string>
+    <string name="player_theme_octave_subtitle">Circular cover, curved visualizer, expressive synced lyrics, quality tag</string>
     <string name="poster_visualizer">Audio visualizer</string>
     <string name="poster_visualizer_intensity">Visualizer height</string>
     <string name="poster_background">Poster background</string>
